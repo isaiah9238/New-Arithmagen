@@ -1,6 +1,6 @@
 'use server';
 
-import { ai } from '../genkit';
+import { ai } from '../instance';
 import {
   CalculateDerivativeInputSchema,
   CalculateDerivativeOutputSchema,
@@ -175,3 +175,4 @@ export const runCircleFit = ai.defineFlow(
     };
   }
 );
+
