@@ -782,7 +782,7 @@ export default function ArithmaSketchPage() {
 
         const delta = L / R;
         const steps = 30; 
-        const newPoints = [];
+        const newPoints: { x: number; y: number; bearing: number }[] = [];
         const startAz = penPos.bearing;
         
         for (let i = 1; i <= steps; i++) {
@@ -1144,3 +1144,5 @@ export default function ArithmaSketchPage() {
         </div>
     );
 }
+
+

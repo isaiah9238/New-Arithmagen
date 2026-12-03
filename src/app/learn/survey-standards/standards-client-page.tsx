@@ -26,14 +26,14 @@ import { WandSparkles, Loader2 } from 'lucide-react';
 import { suggestToleranceStandard } from '@/app/actions';
 import type { SuggestToleranceStandardInput, SuggestToleranceStandardOutput } from '@/types/ai';
 
-const surveyTypes = ['Boundary', 'Control', 'Topographic', 'Construction'];
+const surveyTypes: SuggestToleranceStandardInput['surveyType'][] = ['Boundary', 'Construction', 'ALTA', 'Industrial-GD&T'];
 const terrainTypes = ['Urban', 'Suburban', 'Rural', 'Mountainous'];
 
 export default function StandardsClientPage() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   
-  const [surveyType, setSurveyType] = useState('Boundary');
+  const [surveyType, setSurveyType] = useState<SuggestToleranceStandardInput['surveyType']>('Boundary');
   const [terrain, setTerrain] = useState('Urban');
   const [accuracy, setAccuracy] = useState('');
 
@@ -73,7 +73,7 @@ export default function StandardsClientPage() {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="survey-type">Type of Survey</Label>
-            <Select value={surveyType} onValueChange={setSurveyType}>
+            <Select value={surveyType} onValueChange={(val) => setSurveyType(val as SuggestToleranceStandardInput['surveyType'])}>
                 <SelectTrigger id="survey-type"><SelectValue/></SelectTrigger>
                 <SelectContent>
                     {surveyTypes.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
@@ -141,3 +141,6 @@ export default function StandardsClientPage() {
     </div>
   );
 }
+
+
+

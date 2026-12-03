@@ -164,10 +164,10 @@ export async function adjustResectionLeastSquares(
             const P = math.diag(p_diag);
             const AT = math.transpose(A);
             const ATPA = math.multiply(AT, P, A);
-            const N_inv = math.inv(ATPA);
+            const N_inv = math.inv(ATPA as math.Matrix);
             const ATPL = math.multiply(AT, P, L);
             const X = math.multiply(N_inv, ATPL);
-            const corrections = X.toArray().flat() as number[];
+            const corrections = (math.flatten(X as math.Matrix).toArray() as unknown as number[]);
             const [dY, dX, dO] = corrections;
             approxY += dY; approxX += dX; approxO += dO;
             iterations++;
@@ -185,3 +185,4 @@ export async function adjustResectionLeastSquares(
         return { success: false, summary: e.message || "Adjustment error.", diagnostics: generateDiagnostics() };
     }
 }
+

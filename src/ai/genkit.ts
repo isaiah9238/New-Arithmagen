@@ -14,3 +14,12 @@ export const ai = genkit({
 
 // 2. Export Authority (Firestore reference from central config)
 export const adminDb = db;
+
+export {
+  calculateDerivative,
+  calculateIntegral,
+  factorPolynomial,
+  adjustTraverseLeastSquares,
+  suggestToleranceStandard,
+  runCircleFit,
+} from './flows/cogo-and-math-flows';

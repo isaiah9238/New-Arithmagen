@@ -309,7 +309,7 @@ const InteractiveDemoClientPage = () => {
             analysis.forEach(line => { doc.text(line, 25, yPos); yPos += 7; });
             
             const pdfBlob = doc.output('bloburl');
-            reportWindow.location.href = pdfBlob;
+            reportWindow.location.href = String(pdfBlob);
             addLog(`Report generated successfully.`);
         };
         img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
@@ -323,13 +323,13 @@ const InteractiveDemoClientPage = () => {
             const p = d.tParams.map((k:string) => state[k]);
             const getX = new Function('t', ...d.tParams, `return ${d.xTString}`);
             const getY = new Function('t', ...d.tParams, `return ${d.yTString}`);
-            return { isParametric: true, getX: (t) => getX(t, ...p), getY: (t) => getY(t, ...p), getSlopeX: (t) => null, getSlopeY: (t) => null, getTMin: () => d.tMin, getTMax: () => typeof d.tMax === 'function' ? d.tMax(state) : d.tMax } as any;
+            return { isParametric: true, getX: (t: number) => getX(t, ...p), getY: (t: number) => getY(t, ...p), getSlopeX: (t: number) => null, getSlopeY: (t: number) => null, getTMin: () => d.tMin, getTMax: () => typeof d.tMax === 'function' ? d.tMax(state) : d.tMax } as any;
         }
         if (!d.params) return null;
         const p = d.params.map((k:string) => state[k]);
         const getY = new Function('x', ...d.params, `return ${d.yString}`);
         const getSlope = d.dyString ? new Function('x', ...d.params, `return ${d.dyString}`) : () => null;
-        return { getY: (x) => getY(x, ...p), getSlope: (x) => getSlope(x, ...p) } as any;
+        return { getY: (x: number) => getY(x, ...p), getSlope: (x: number) => getSlope(x, ...p) } as any;
     }, [LAB_LIBRARY]);
 
     const renderLabCard = (id: string) => {
@@ -629,3 +629,4 @@ const InteractiveDemoClientPage = () => {
 };
 
 export default InteractiveDemoClientPage;
+

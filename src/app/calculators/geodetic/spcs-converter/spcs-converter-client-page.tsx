@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { spcs2011Data } from '@/lib/spcs-2011';
-import { type ConversionResult, type Point } from '@/app/actions';
+import { type ConversionResult, type Point } from '@/types/actions';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ArrowRightLeft, Loader2 } from 'lucide-react';
 import { SpcsHandler } from './spcs-handler';
@@ -233,3 +233,4 @@ export default function SpcsConverterClientPage() {
     </>
   );
 }
+
